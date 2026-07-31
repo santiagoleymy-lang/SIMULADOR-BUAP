@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Plataforma de estudio y simulación para preparación universitaria."
+    >
+
+    <title>Simulador de Admisión | Ciencias de la Salud</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         PANTALLA DE BIENVENIDA
+    ========================================== -->
+    <main id="welcomeScreen" class="screen welcome-screen">
+
+        <div class="welcome-decoration decoration-one"></div>
+        <div class="welcome-decoration decoration-two"></div>
+        <div class="welcome-decoration decoration-three"></div>
+
+        <section class="welcome-card">
+
+            <div class="welcome-badge">
+                SIMULADOR DE ADMISIÓN
+            </div>
+
+            <div class="welcome-icon">
+                🩺
+            </div>
+
+            <p class="welcome-label">
+                CIENCIAS DE LA SALUD
+            </p>
+
+            <h1>
+                Tu preparación<br>
+                comienza aquí.
+            </h1>
+
+            <p class="welcome-description">
+                Estudia, practica, aprende de tus errores
+                y descubre todo lo que puedes lograr colo.
+            </p>
+
+
+            <!-- MENSAJE PERSONAL -->
+            <div class="motivation-card">
+
+                <div class="heart-icon">
+                    ♥
+                </div>
+
+                <div>
+                    <span>Un mensaje para ti</span>
+
+                    <p id="motivationMessage">
+                        Cargando mensaje...
+                    </p>
+                </div>
+
+            </div>
+
+
+            <button id="startButton" class="primary-button">
+                <span>Comenzar</span>
+                <span class="button-arrow">→</span>
+            </button>
+
+
+            <p class="welcome-footer">
+                Hecho especialmente para ayudarte a alcanzar tu meta por tu chinito.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         MENÚ PRINCIPAL
+    ========================================== -->
+    <main id="homeScreen" class="screen home-screen hidden">
+
+        <header class="topbar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    🩺
+                </div>
+
+                <div>
+                    <span class="brand-small">
+                        SIMULADOR
+                    </span>
+
+                    <strong>
+                        Ciencias de la Salud
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="topbar-status">
+                <span class="status-dot"></span>
+                Lista para estudiar
+            </div>
+
+        </header>
+
+
+        <section class="dashboard">
+
+            <div class="dashboard-header">
+
+                <p class="eyebrow">
+                    TU ESPACIO DE ESTUDIO
+                </p>
+
+                <h2>
+                    ¿Qué quieres hacer hoy?
+                </h2>
+
+                <p>
+                    Practica a tu ritmo, realiza un simulacro
+                    completo o revisa tu progreso.
+                </p>
+
+            </div>
+
+
+            <div class="mode-grid">
+
+                <!-- ESTUDIAR -->
+                <button
+                    class="mode-card study-card"
+                    data-mode="study"
+                >
+
+                    <div class="mode-icon">
+                        📚
+                    </div>
+
+                    <div class="mode-content">
+
+                        <span class="mode-tag">
+                            APRENDER
+                        </span>
+
+                        <h3>
+                            Estudiar
+                        </h3>
+
+                        <p>
+                            Practica por tema y recibe la explicación
+                            después de cada respuesta.
+                        </p>
+
+                    </div>
+
+                    <span class="mode-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+                <!-- SIMULACRO -->
+                <button
+                    class="mode-card exam-card"
+                    data-mode="exam"
+                >
+
+                    <div class="mode-icon">
+                        📝
+                    </div>
+
+                    <div class="mode-content">
+
+                        <span class="mode-tag">
+                            100 PREGUNTAS
+                        </span>
+
+                        <h3>
+                            Simulacro
+                        </h3>
+
+                        <p>
+                            Enfrenta un examen completo y descubre
+                            tu nivel real de preparación.
+                        </p>
+
+                    </div>
+
+                    <span class="mode-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+                <!-- PROGRESO -->
+                <button
+                    class="mode-card progress-card"
+                    data-mode="progress"
+                >
+
+                    <div class="mode-icon">
+                        📊
+                    </div>
+
+                    <div class="mode-content">
+
+                        <span class="mode-tag">
+                            ESTADÍSTICAS
+                        </span>
+
+                        <h3>
+                            Mi progreso
+                        </h3>
+
+                        <p>
+                            Consulta tus resultados, fortalezas,
+                            errores y evolución.
+                        </p>
+
+                    </div>
+
+                    <span class="mode-arrow">
+                        →
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+        <!-- =========================================
+         CONFIGURACIÓN DE PRÁCTICA
+    ========================================== -->
+    <main id="studyScreen" class="screen study-screen hidden">
+
+        <header class="topbar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    🩺
+                </div>
+
+                <div>
+                    <span class="brand-small">
+                        SIMULADOR
+                    </span>
+
+                    <strong>
+                        Ciencias de la Salud
+                    </strong>
+                </div>
+
+            </div>
+
+            <button id="backHomeButton" class="back-button">
+                ← Volver al inicio
+            </button>
+
+        </header>
+
+
+        <section class="study-container">
+
+            <div class="study-heading">
+
+                <p class="eyebrow">
+                    MODO ESTUDIO
+                </p>
+
+                <h2>
+                    ¿Qué quieres practicar?
+                </h2>
+
+                <p>
+                    Configura tu sesión y practica exactamente
+                    los temas que quieras reforzar.
+                </p>
+
+            </div>
+
+
+            <!-- PASO 1 -->
+            <section class="configuration-section">
+
+                <div class="configuration-title">
+
+                    <span class="step-number">1</span>
+
+                    <div>
+                        <h3>Selecciona un módulo</h3>
+                        <p>
+                            Elige el área que quieres estudiar.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="module-grid">
+
+                    <button
+                        class="module-option"
+                        data-module="premedicina"
+                    >
+
+                        <div class="module-option-icon">
+                            🧬
+                        </div>
+
+                        <div class="module-option-content">
+
+                            <span>PREMEDICINA</span>
+
+                            <h4>
+                                Ciencias médicas básicas
+                            </h4>
+
+                            <p>
+                                Anatomía, fisiología, biología,
+                                genética, microbiología,
+                                bioquímica y más.
+                            </p>
+
+                        </div>
+
+                        <div class="selection-indicator">
+                            ✓
+                        </div>
+
+                    </button>
+
+
+                    <button
+                        class="module-option"
+                        data-module="razonamiento"
+                    >
+
+                        <div class="module-option-icon">
+                            🧠
+                        </div>
+
+                        <div class="module-option-content">
+
+                            <span>
+                                RAZONAMIENTO CLÍNICO
+                            </span>
+
+                            <h4>
+                                Análisis y toma de decisiones
+                            </h4>
+
+                            <p>
+                                Matemáticas, bioestadística,
+                                psicología, juicio clínico
+                                y enfermedades.
+                            </p>
+
+                        </div>
+
+                        <div class="selection-indicator">
+                            ✓
+                        </div>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- PASO 2 -->
+            <section
+                id="topicSection"
+                class="configuration-section disabled-section"
+            >
+
+                <div class="configuration-title">
+
+                    <span class="step-number">2</span>
+
+                    <div>
+                        <h3>Selecciona un tema</h3>
+
+                        <p>
+                            Puedes practicar un tema específico
+                            o mezclarlos todos.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="topicGrid"
+                    class="topic-grid"
+                >
+                </div>
+
+            </section>
+
+
+            <!-- PASO 3 -->
+            <section
+                id="quantitySection"
+                class="configuration-section disabled-section"
+            >
+
+                <div class="configuration-title">
+
+                    <span class="step-number">3</span>
+
+                    <div>
+                        <h3>¿Cuántas preguntas?</h3>
+
+                        <p>
+                            Elige la duración de esta sesión.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="quantity-grid">
+
+                    <button
+                        class="quantity-option"
+                        data-quantity="10"
+                    >
+                        <strong>10</strong>
+                        <span>Rápida</span>
+                    </button>
+
+
+                    <button
+                        class="quantity-option"
+                        data-quantity="20"
+                    >
+                        <strong>20</strong>
+                        <span>Completa</span>
+                    </button>
+
+
+                    <button
+                        class="quantity-option"
+                        data-quantity="30"
+                    >
+                        <strong>30</strong>
+                        <span>Intensiva</span>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESUMEN -->
+            <section class="practice-summary">
+
+                <div>
+
+                    <span class="summary-label">
+                        TU PRÁCTICA
+                    </span>
+
+                    <h3 id="practiceSummaryTitle">
+                        Configura tu sesión
+                    </h3>
+
+                    <p id="practiceSummaryText">
+                        Selecciona módulo, tema y número de preguntas.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="beginPracticeButton"
+                    class="begin-practice-button"
+                    disabled
+                >
+                    Comenzar práctica
+                    <span>→</span>
+                </button>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- =========================================
+     PANTALLA DE PRÁCTICA
+========================================== -->
+
+<main id="practiceScreen" class="screen practice-screen hidden">
+
+    <header class="practice-topbar">
+
+        <div class="practice-brand">
+
+            <div class="brand-icon">
+                🩺
+            </div>
+
+            <div>
+                <span class="brand-small">
+                    MODO ESTUDIO
+                </span>
+
+                <strong id="practiceModuleName">
+                    Premedicina
+                </strong>
+            </div>
+
+        </div>
+
+
+        <button
+            id="exitPracticeButton"
+            class="exit-practice-button"
+        >
+            Salir
+        </button>
+
+    </header>
+
+
+    <!-- PROGRESO -->
+
+    <div class="practice-progress">
+
+        <div class="progress-information">
+
+            <span id="questionCounter">
+                Pregunta 1 de 10
+            </span>
+
+            <span id="progressPercentage">
+                10%
+            </span>
+
+        </div>
+
+
+        <div class="progress-track">
+
+            <div
+                id="progressBar"
+                class="progress-bar"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTENIDO -->
+
+    <section class="question-container">
+
+        <div class="question-metadata">
+
+            <span
+                id="questionTopic"
+                class="question-topic"
+            >
+                Salud pública
+            </span>
+
+            <span
+                id="questionDifficulty"
+                class="difficulty-badge"
+            >
+                Fácil
+            </span>
+
+        </div>
+
+
+        <h1 id="questionText">
+            Aquí aparecerá la pregunta.
+        </h1>
+
+
+        <!-- RESPUESTAS -->
+
+        <div
+            id="answersGrid"
+            class="answers-grid"
+        >
+        </div>
+
+
+        <!-- RETROALIMENTACIÓN -->
+
+        <section
+            id="feedbackPanel"
+            class="feedback-panel hidden"
+        >
+
+            <div class="feedback-heading">
+
+                <div
+                    id="feedbackIcon"
+                    class="feedback-icon"
+                >
+                    ✓
+                </div>
+
+                <div>
+
+                    <span id="feedbackLabel">
+                        ¡Correcto!
+                    </span>
+
+                    <h2 id="feedbackTitle">
+                        Muy bien
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="correct-answer-box">
+
+                <span>
+                    RESPUESTA CORRECTA
+                </span>
+
+                <strong id="correctAnswerText">
+                    C · Respuesta
+                </strong>
+
+            </div>
+
+
+            <div class="explanation-box">
+
+                <span class="feedback-section-label">
+                    ¿POR QUÉ?
+                </span>
+
+                <p id="explanationText">
+                    Explicación...
+                </p>
+
+            </div>
+
+
+            <div class="key-concept-box">
+
+                <div>
+                    💡
+                </div>
+
+                <div>
+
+                    <span>
+                        CONCEPTO CLAVE
+                    </span>
+
+                    <p id="keyConceptText">
+                        Concepto...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="nextQuestionButton"
+                class="next-question-button"
+            >
+                Siguiente pregunta
+                <span>→</span>
+            </button>
+
+        </section>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================
+     RESULTADOS DE PRÁCTICA
+========================================== -->
+
+<main id="resultsScreen" class="screen results-screen hidden">
+
+    <header class="results-topbar">
+
+        <div class="practice-brand">
+
+            <div class="brand-icon">
+                🩺
+            </div>
+
+            <div>
+                <span class="brand-small">
+                    MODO ESTUDIO
+                </span>
+
+                <strong>
+                    Resultados
+                </strong>
+            </div>
+
+        </div>
+
+        <span class="completed-badge">
+            ✓ Práctica completada
+        </span>
+
+    </header>
+
+
+    <section class="results-container">
+
+        <!-- ENCABEZADO -->
+
+        <div class="results-heading">
+
+            <p class="eyebrow">
+                RESULTADO DE TU SESIÓN
+            </p>
+
+            <h1 id="resultsMainTitle">
+                ¡Excelente trabajo!
+            </h1>
+
+            <p id="resultsMainMessage">
+                Terminaste tu práctica. Revisa tu desempeño
+                y descubre qué puedes reforzar.
+            </p>
+
+        </div>
+
+
+        <!-- RESULTADO PRINCIPAL -->
+
+        <section class="score-card">
+
+            <div class="score-left">
+
+                <div
+                    id="scoreCircle"
+                    class="score-circle"
+                >
+
+                    <div class="score-circle-content">
+
+                        <strong id="resultPercentage">
+                            0%
+                        </strong>
+
+                        <span>
+                            resultado
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="score-information">
+
+                <span class="score-label">
+                    DESEMPEÑO GENERAL
+                </span>
+
+                <h2 id="scoreDescription">
+                    Sigue practicando
+                </h2>
+
+                <p id="scoreMessage">
+                    Cada práctica te ayuda a identificar
+                    lo que ya dominas y lo que puedes reforzar.
+                </p>
+
+
+                <div class="score-stats">
+
+                    <div class="score-stat correct-stat">
+
+                        <span class="stat-icon">
+                            ✓
+                        </span>
+
+                        <div>
+                            <strong id="correctResult">
+                                0
+                            </strong>
+
+                            <span>
+                                Aciertos
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="score-stat incorrect-stat">
+
+                        <span class="stat-icon">
+                            ×
+                        </span>
+
+                        <div>
+                            <strong id="incorrectResult">
+                                0
+                            </strong>
+
+                            <span>
+                                Errores
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="score-stat total-stat">
+
+                        <span class="stat-icon">
+                            #
+                        </span>
+
+                        <div>
+                            <strong id="totalResult">
+                                0
+                            </strong>
+
+                            <span>
+                                Preguntas
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RENDIMIENTO POR TEMA -->
+
+        <section class="topic-results-card">
+
+            <div class="results-section-heading">
+
+                <div>
+                    <span>
+                        ANÁLISIS
+                    </span>
+
+                    <h2>
+                        Rendimiento por tema
+                    </h2>
+                </div>
+
+                <p>
+                    Así te fue en las áreas que aparecieron
+                    durante esta práctica.
+                </p>
+
+            </div>
+
+
+            <div
+                id="topicResultsList"
+                class="topic-results-list"
+            >
+            </div>
+
+        </section>
+
+
+        <!-- RECOMENDACIÓN -->
+
+        <section
+            id="recommendationCard"
+            class="recommendation-card"
+        >
+
+            <div class="recommendation-icon">
+                💡
+            </div>
+
+            <div>
+
+                <span>
+                    RECOMENDACIÓN
+                </span>
+
+                <h3 id="recommendationTitle">
+                    Continúa reforzando tus conocimientos
+                </h3>
+
+                <p id="recommendationText">
+                    Aquí aparecerá una recomendación
+                    basada en tus resultados.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACCIONES -->
+
+        <div class="results-actions">
+
+            <button
+                id="reviewErrorsButton"
+                class="result-button secondary-result-button"
+            >
+                <span>↻</span>
+                Revisar errores
+            </button>
+
+
+            <button
+                id="repeatPracticeButton"
+                class="result-button secondary-result-button"
+            >
+                <span>⟳</span>
+                Practicar otra vez
+            </button>
+
+
+            <button
+                id="resultsHomeButton"
+                class="result-button primary-result-button"
+            >
+                Volver al inicio
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================
+     MI PROGRESO
+========================================== -->
+
+<main id="progressScreen" class="screen progress-screen hidden">
+
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-icon">📊</div>
+
+            <div>
+                <span class="brand-small">SIMULADOR</span>
+                <strong>Mi progreso</strong>
+            </div>
+        </div>
+
+        <button id="progressHomeButton" class="back-button">
+            ← Volver al inicio
+        </button>
+
+    </header>
+
+
+    <section class="progress-container">
+
+        <!-- ENCABEZADO -->
+
+        <div class="progress-heading">
+
+            <div>
+                <p class="eyebrow">TU DESEMPEÑO</p>
+
+                <h1>Mi progreso</h1>
+
+                <p>
+                    Analiza tus resultados, identifica tus fortalezas
+                    y descubre qué temas conviene reforzar.
+                </p>
+            </div>
+
+            <div id="progressStatusBadge" class="progress-status-badge">
+                Comenzando
+            </div>
+
+        </div>
+
+
+        <!-- ESTADÍSTICAS GENERALES -->
+
+        <section class="progress-stats-grid">
+
+            <article class="progress-stat-card main-progress-stat">
+
+                <div class="progress-stat-icon">🎯</div>
+
+                <span>PRECISIÓN GENERAL</span>
+
+                <strong id="overallAccuracy">0%</strong>
+
+                <p id="overallAccuracyText">
+                    Completa prácticas para generar estadísticas.
+                </p>
+
+            </article>
+
+
+            <article class="progress-stat-card">
+
+                <div class="progress-stat-icon">📚</div>
+
+                <span>SESIONES</span>
+
+                <strong id="totalSessionsProgress">0</strong>
+
+                <p>Prácticas completadas</p>
+
+            </article>
+
+
+            <article class="progress-stat-card">
+
+                <div class="progress-stat-icon">📝</div>
+
+                <span>PREGUNTAS</span>
+
+                <strong id="totalQuestionsProgress">0</strong>
+
+                <p>Reactivos respondidos</p>
+
+            </article>
+
+
+            <article class="progress-stat-card">
+
+                <div class="progress-stat-icon">✓</div>
+
+                <span>ACIERTOS</span>
+
+                <strong id="totalCorrectProgress">0</strong>
+
+                <p>Respuestas correctas</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- FORTALEZA / REFUERZO -->
+
+        <section class="progress-insights-grid">
+
+            <article class="progress-insight-card strength-card">
+
+                <div class="insight-icon">🏆</div>
+
+                <div>
+                    <span>FORTALEZA ACTUAL</span>
+
+                    <h2 id="strongestTopic">
+                        Sin datos suficientes
+                    </h2>
+
+                    <p id="strongestTopicText">
+                        Continúa practicando para identificar tus áreas más fuertes.
+                    </p>
+                </div>
+
+            </article>
+
+
+            <article class="progress-insight-card reinforcement-card">
+
+                <div class="insight-icon">💡</div>
+
+                <div>
+                    <span>ÁREA POR REFORZAR</span>
+
+                    <h2 id="weakestTopic">
+                        Sin datos suficientes
+                    </h2>
+
+                    <p id="weakestTopicText">
+                        Necesitamos más respuestas para detectar una tendencia.
+                    </p>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- RENDIMIENTO POR TEMA -->
+
+        <section class="progress-panel">
+
+            <div class="progress-panel-heading">
+
+                <div>
+                    <span>ANÁLISIS POR ÁREA</span>
+                    <h2>Rendimiento por tema</h2>
+                </div>
+
+                <p>
+                    El porcentaje se calcula usando todas las
+                    respuestas registradas en cada tema.
+                </p>
+
+            </div>
+
+            <div
+                id="progressTopicsList"
+                class="progress-topics-list"
+            ></div>
+
+        </section>
+
+
+        <!-- ACTIVIDAD RECIENTE -->
+
+        <section class="progress-panel">
+
+            <div class="progress-panel-heading">
+
+                <div>
+                    <span>HISTORIAL</span>
+                    <h2>Actividad reciente</h2>
+                </div>
+
+                <p>
+                    Tus prácticas más recientes.
+                </p>
+
+            </div>
+
+            <div
+                id="recentPracticesList"
+                class="recent-practices-list"
+            ></div>
+
+        </section>
+
+        <!-- =========================================
+     PROGRESO DE SIMULACROS
+========================================== -->
+
+<section class="simulation-progress-section">
+
+    <div class="simulation-progress-heading">
+
+        <div>
+            <p class="eyebrow">
+                SIMULACROS DE ADMISIÓN
+            </p>
+
+            <h2>
+                Evolución en simulacros
+            </h2>
+
+            <p>
+                Compara tus intentos completos y analiza
+                cómo evoluciona tu preparación.
+            </p>
+        </div>
+
+        <div class="simulation-progress-icon">
+            📈
+        </div>
+
+    </div>
+
+
+    <!-- ESTADÍSTICAS -->
+
+    <div class="simulation-progress-stats">
+
+        <article class="simulation-progress-stat">
+
+            <span>
+                SIMULACROS
+            </span>
+
+            <strong id="totalSimulationsProgress">
+                0
+            </strong>
+
+            <p>
+                Intentos completados
+            </p>
+
+        </article>
+
+
+        <article class="simulation-progress-stat">
+
+            <span>
+                PROMEDIO
+            </span>
+
+            <strong id="simulationAverageProgress">
+                0%
+            </strong>
+
+            <p>
+                Resultado promedio
+            </p>
+
+        </article>
+
+
+        <article class="simulation-progress-stat best">
+
+            <span>
+                MEJOR RESULTADO
+            </span>
+
+            <strong id="simulationBestProgress">
+                0%
+            </strong>
+
+            <p>
+                Tu puntuación más alta
+            </p>
+
+        </article>
+
+
+        <article class="simulation-progress-stat latest">
+
+            <span>
+                ÚLTIMO RESULTADO
+            </span>
+
+            <strong id="simulationLatestProgress">
+                0%
+            </strong>
+
+            <p>
+                Simulacro más reciente
+            </p>
+
+        </article>
+
+    </div>
+
+
+    <!-- MENSAJE -->
+
+    <div class="simulation-progress-message">
+
+        <div class="simulation-progress-message-icon">
+            ✦
+        </div>
+
+        <div>
+
+            <span>
+                ANÁLISIS DE EVOLUCIÓN
+            </span>
+
+            <p id="simulationProgressMessage">
+                Completa tu primer simulacro para comenzar
+                a medir tu evolución.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     RENDIMIENTO POR ÁREA — SIMULACROS
+========================================== -->
+
+<section class="progress-panel">
+
+    <div class="progress-panel-heading">
+
+        <div>
+
+            <span>
+                SIMULACROS · ANÁLISIS
+            </span>
+
+            <h2>
+                Rendimiento por área
+            </h2>
+
+        </div>
+
+        <p>
+            Resultados acumulados de las preguntas
+            respondidas durante tus simulacros.
+        </p>
+
+    </div>
+
+
+    <div
+        id="simulationTopicsList"
+        class="simulation-progress-topics"
+    ></div>
+
+</section>
+
+
+<!-- =========================================
+     HISTORIAL DE SIMULACROS
+========================================== -->
+
+<section class="progress-panel">
+
+    <div class="progress-panel-heading">
+
+        <div>
+
+            <span>
+                SIMULACROS · HISTORIAL
+            </span>
+
+            <h2>
+                Intentos recientes
+            </h2>
+
+        </div>
+
+        <p>
+            Tus últimos simulacros de admisión
+            y los resultados obtenidos.
+        </p>
+
+    </div>
+
+
+    <div
+        id="recentSimulationsList"
+        class="recent-simulations-list"
+    ></div>
+
+   </section>
+
+    </section>
+
+ </main>
+
+ <!-- =========================================
+     SIMULACRO — INSTRUCCIONES
+========================================== -->
+
+<main id="simulationIntroScreen" class="screen simulation-intro-screen hidden">
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                📝
+            </div>
+
+            <div>
+                <span class="brand-small">
+                    SIMULADOR DE ADMISIÓN
+                </span>
+
+                <strong>
+                    Simulacro
+                </strong>
+            </div>
+
+        </div>
+
+        <button
+            id="simulationIntroHomeButton"
+            class="back-button"
+        >
+            ← Volver al inicio
+        </button>
+
+    </header>
+
+
+    <section class="simulation-intro-container">
+
+        <!-- ENCABEZADO -->
+
+        <div class="simulation-intro-heading">
+
+            <p class="eyebrow">
+                SIMULACIÓN DE EXAMEN
+            </p>
+
+            <h1>
+                Pon a prueba todo lo que has aprendido
+            </h1>
+
+            <p>
+                Responde una simulación completa bajo condiciones
+                similares a un examen real. Durante el simulacro no
+                se mostrarán respuestas correctas ni explicaciones.
+            </p>
+
+        </div>
+
+
+        <!-- RESUMEN -->
+
+        <section class="simulation-summary-card">
+
+            <div class="simulation-summary-main">
+
+                <span class="simulation-summary-label">
+                    SIMULACRO COMPLETO
+                </span>
+
+                <h2>
+                    100 preguntas
+                </h2>
+
+                <p>
+                    Preguntas de las distintas áreas evaluadas
+                    en tu preparación.
+                </p>
+
+            </div>
+
+
+            <div class="simulation-summary-data">
+
+                <div class="simulation-data-item">
+
+                    <span class="simulation-data-icon">
+                        📝
+                    </span>
+
+                    <div>
+                        <strong>100</strong>
+                        <span>Reactivos</span>
+                    </div>
+
+                </div>
+
+
+                <div class="simulation-data-item">
+
+                    <span class="simulation-data-icon">
+                        🔀
+                    </span>
+
+                    <div>
+                        <strong>Mixto</strong>
+                        <span>Contenido</span>
+                    </div>
+
+                </div>
+
+
+                <div class="simulation-data-item">
+
+                    <span class="simulation-data-icon">
+                        🔒
+                    </span>
+
+                    <div>
+                        <strong>Al final</strong>
+                        <span>Resultados</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REGLAS -->
+
+        <section class="simulation-rules-card">
+
+            <div class="simulation-section-heading">
+
+                <span>
+                    ANTES DE COMENZAR
+                </span>
+
+                <h2>
+                    ¿Cómo funciona?
+                </h2>
+
+                <p>
+                    El modo simulacro está diseñado para medir
+                    tu desempeño sin retroalimentación inmediata.
+                </p>
+
+            </div>
+
+
+            <div class="simulation-rules-grid">
+
+                <article class="simulation-rule">
+
+                    <div class="simulation-rule-number">
+                        01
+                    </div>
+
+                    <div>
+                        <h3>
+                            Responde a tu ritmo
+                        </h3>
+
+                        <p>
+                            Puedes avanzar y regresar entre
+                            preguntas antes de entregar.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="simulation-rule">
+
+                    <div class="simulation-rule-number">
+                        02
+                    </div>
+
+                    <div>
+                        <h3>
+                            Marca preguntas
+                        </h3>
+
+                        <p>
+                            Si tienes dudas, podrás marcar un
+                            reactivo para revisarlo posteriormente.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="simulation-rule">
+
+                    <div class="simulation-rule-number">
+                        03
+                    </div>
+
+                    <div>
+                        <h3>
+                            Sin pistas
+                        </h3>
+
+                        <p>
+                            No sabrás si una respuesta es correcta
+                            mientras el examen siga activo.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="simulation-rule">
+
+                    <div class="simulation-rule-number">
+                        04
+                    </div>
+
+                    <div>
+                        <h3>
+                            Revisa antes de entregar
+                        </h3>
+
+                        <p>
+                            El sistema te mostrará cuántas preguntas
+                            faltan por responder antes de finalizar.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADVERTENCIA -->
+
+        <section class="simulation-notice">
+
+            <div class="simulation-notice-icon">
+                💡
+            </div>
+
+            <div>
+
+                <strong>
+                    Recuerda
+                </strong>
+
+                <p>
+                    El objetivo no es obtener una puntuación perfecta
+                    desde el primer intento. Usa cada simulacro para
+                    identificar qué áreas debes reforzar.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- INICIO -->
+
+        <section class="simulation-start-card">
+
+            <div>
+
+                <span>
+                    ¿LISTA PARA COMENZAR?
+                </span>
+
+                <h2>
+                    Tu simulacro está preparado
+                </h2>
+
+                <p>
+                    Cuando inicies, se generará una nueva selección
+                    aleatoria de preguntas.
+                </p>
+
+            </div>
+
+
+            <button
+                id="startSimulationButton"
+                class="start-simulation-button"
+            >
+                Iniciar simulacro
+                <span>→</span>
+            </button>
+
+        </section>
+
+    </section>
+
+
+  </main>
+
+  <!-- =========================================
+     SIMULACRO — EXAMEN
+========================================== -->
+
+<main id="simulationScreen" class="screen simulation-screen hidden">
+
+    <!-- BARRA SUPERIOR -->
+
+    <header class="simulation-exam-topbar">
+
+        <div class="simulation-exam-brand">
+
+            <div class="brand-icon">
+                📝
+            </div>
+
+            <div>
+                <span class="brand-small">
+                    SIMULACRO DE ADMISIÓN
+                </span>
+
+                <strong>
+                    Examen en curso
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="simulation-header-status">
+
+            <div class="simulation-answered-counter">
+                <strong id="simulationAnsweredCount">
+                    0
+                </strong>
+
+                <span id="simulationTotalHeader">
+                    / 100 respondidas
+                </span>
+            </div>
+
+            <button
+                id="simulationExitButton"
+                class="simulation-exit-button"
+                type="button"
+            >
+                Salir
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- PROGRESO -->
+
+    <div class="simulation-progress-track">
+
+        <div
+            id="simulationProgressBar"
+            class="simulation-progress-bar"
+        ></div>
+
+    </div>
+
+
+    <!-- CONTENIDO -->
+
+    <section class="simulation-exam-container">
+
+        <!-- COLUMNA DE PREGUNTA -->
+
+        <div class="simulation-question-column">
+
+            <div class="simulation-question-meta">
+
+                <div>
+
+                    <span id="simulationQuestionCounter">
+                        Pregunta 1 de 100
+                    </span>
+
+                    <span
+                        id="simulationQuestionTopic"
+                        class="simulation-question-topic"
+                    >
+                        Área
+                    </span>
+
+                </div>
+
+
+                <button
+                    id="simulationMarkButton"
+                    class="simulation-mark-button"
+                    type="button"
+                >
+                    <span class="mark-symbol">
+                        ⚑
+                    </span>
+
+                    <span id="simulationMarkText">
+                        Marcar para revisar
+                    </span>
+                </button>
+
+            </div>
+
+
+            <!-- PREGUNTA -->
+
+            <article class="simulation-question-card">
+
+                <span class="simulation-question-label">
+                    SELECCIONA UNA RESPUESTA
+                </span>
+
+                <h1 id="simulationQuestionText">
+                    Aquí aparecerá la pregunta del simulacro.
+                </h1>
+
+
+                <div
+                    id="simulationAnswersGrid"
+                    class="simulation-answers-grid"
+                >
+                </div>
+
+            </article>
+
+
+            <!-- NAVEGACIÓN -->
+
+            <div class="simulation-question-navigation">
+
+                <button
+                    id="simulationPreviousButton"
+                    class="simulation-nav-button secondary-simulation-nav"
+                    type="button"
+                >
+                    <span>←</span>
+                    Anterior
+                </button>
+
+
+                <button
+                    id="simulationNextButton"
+                    class="simulation-nav-button primary-simulation-nav"
+                    type="button"
+                >
+                    Siguiente
+                    <span>→</span>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVEGADOR LATERAL -->
+
+        <aside class="simulation-navigator">
+
+            <div class="simulation-navigator-heading">
+
+                <span>
+                    NAVEGADOR
+                </span>
+
+                <h2>
+                    Preguntas
+                </h2>
+
+                <p>
+                    Puedes ir directamente a cualquier reactivo.
+                </p>
+
+            </div>
+
+
+            <div class="simulation-legend">
+
+                <div>
+                    <span class="legend-dot answered"></span>
+                    Respondida
+                </div>
+
+                <div>
+                    <span class="legend-dot pending"></span>
+                    Pendiente
+                </div>
+
+                <div>
+                    <span class="legend-dot marked"></span>
+                    Marcada
+                </div>
+
+            </div>
+
+
+            <div
+                id="simulationQuestionNavigator"
+                class="simulation-question-navigator"
+            >
+            </div>
+
+
+            <div class="simulation-navigator-summary">
+
+                <div>
+
+                    <span>
+                        RESPONDIDAS
+                    </span>
+
+                    <strong id="simulationAnsweredSummary">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        PENDIENTES
+                    </span>
+
+                    <strong id="simulationPendingSummary">
+                        100
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        MARCADAS
+                    </span>
+
+                    <strong id="simulationMarkedSummary">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="openSubmitSimulationButton"
+                class="simulation-submit-button"
+                type="button"
+            >
+                Entregar simulacro
+                <span>→</span>
+            </button>
+
+        </aside>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================
+     CONFIRMACIÓN DE ENTREGA
+========================================== -->
+
+<div
+    id="simulationSubmitModal"
+    class="simulation-modal hidden"
+>
+
+    <div class="simulation-modal-backdrop"></div>
+
+
+    <section
+        class="simulation-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="simulationModalTitle"
+    >
+
+        <div class="simulation-modal-icon">
+            📝
+        </div>
+
+
+        <span class="simulation-modal-label">
+            REVISIÓN FINAL
+        </span>
+
+
+        <h2 id="simulationModalTitle">
+            ¿Entregar simulacro?
+        </h2>
+
+
+        <p id="simulationModalMessage">
+            Revisa el estado de tus respuestas antes de finalizar.
+        </p>
+
+
+        <div class="simulation-modal-stats">
+
+            <div class="simulation-modal-stat">
+
+                <strong id="modalAnsweredCount">
+                    0
+                </strong>
+
+                <span>
+                    Respondidas
+                </span>
+
+            </div>
+
+
+            <div class="simulation-modal-stat">
+
+                <strong id="modalPendingCount">
+                    100
+                </strong>
+
+                <span>
+                    Pendientes
+                </span>
+
+            </div>
+
+
+            <div class="simulation-modal-stat">
+
+                <strong id="modalMarkedCount">
+                    0
+                </strong>
+
+                <span>
+                    Marcadas
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="simulationPendingWarning"
+            class="simulation-pending-warning hidden"
+        >
+            ⚠ Aún tienes preguntas sin responder.
+            Puedes regresar al examen y revisarlas antes de entregar.
+        </div>
+
+
+        <div class="simulation-modal-actions">
+
+            <button
+                id="continueSimulationButton"
+                class="simulation-modal-secondary"
+                type="button"
+            >
+                Seguir revisando
+            </button>
+
+
+            <button
+                id="confirmSubmitSimulationButton"
+                class="simulation-modal-primary"
+                type="button"
+            >
+                Entregar simulacro
+            </button>
+
+        </div>
+
+    </section>
+
+ </div>
+
+ <!-- =========================================
+     SIMULACRO — RESULTADOS
+========================================== -->
+
+<main
+    id="simulationResultsScreen"
+    class="screen simulation-results-screen hidden"
+>
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                📊
+            </div>
+
+            <div>
+                <span class="brand-small">
+                    SIMULACRO DE ADMISIÓN
+                </span>
+
+                <strong>
+                    Resultados
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="simulation-result-completed">
+            ✓ Simulacro completado
+        </div>
+
+    </header>
+
+
+    <section class="simulation-results-container">
+
+        <!-- ENCABEZADO -->
+
+        <div class="simulation-results-heading">
+
+            <p class="eyebrow">
+                RESULTADO DE TU SIMULACRO
+            </p>
+
+            <h1 id="simulationResultTitle">
+                Cada intento te acerca a tu meta
+            </h1>
+
+            <p id="simulationResultSubtitle">
+                Analiza tu desempeño y utiliza tus resultados
+                para decidir qué contenidos reforzar.
+            </p>
+
+        </div>
+
+
+        <!-- RESULTADO PRINCIPAL -->
+
+        <section class="simulation-result-main-card">
+
+            <!-- PORCENTAJE -->
+
+            <div class="simulation-result-score">
+
+                <div
+                    id="simulationScoreRing"
+                    class="simulation-score-ring"
+                >
+
+                    <div class="simulation-score-center">
+
+                        <strong id="simulationScorePercentage">
+                            0%
+                        </strong>
+
+                        <span>
+                            resultado
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMACIÓN -->
+
+            <div class="simulation-result-overview">
+
+                <span class="simulation-result-label">
+                    DESEMPEÑO GENERAL
+                </span>
+
+                <h2 id="simulationPerformanceTitle">
+                    Resultado del simulacro
+                </h2>
+
+                <p id="simulationPerformanceText">
+                    Aquí aparecerá el análisis general de tu intento.
+                </p>
+
+
+                <div class="simulation-result-stats">
+
+                    <div class="simulation-result-stat correct">
+
+                        <div class="result-stat-symbol">
+                            ✓
+                        </div>
+
+                        <div>
+                            <strong id="simulationCorrectCount">
+                                0
+                            </strong>
+
+                            <span>
+                                Aciertos
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="simulation-result-stat incorrect">
+
+                        <div class="result-stat-symbol">
+                            ×
+                        </div>
+
+                        <div>
+                            <strong id="simulationIncorrectCount">
+                                0
+                            </strong>
+
+                            <span>
+                                Errores
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="simulation-result-stat omitted">
+
+                        <div class="result-stat-symbol">
+                            —
+                        </div>
+
+                        <div>
+                            <strong id="simulationOmittedCount">
+                                0
+                            </strong>
+
+                            <span>
+                                Sin responder
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="simulation-result-stat total">
+
+                        <div class="result-stat-symbol">
+                            #
+                        </div>
+
+                        <div>
+                            <strong id="simulationResultTotal">
+                                0
+                            </strong>
+
+                            <span>
+                                Preguntas
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANÁLISIS POR ÁREA -->
+
+        <section class="simulation-analysis-panel">
+
+            <div class="simulation-analysis-heading">
+
+                <div>
+
+                    <span>
+                        ANÁLISIS DEL INTENTO
+                    </span>
+
+                    <h2>
+                        Rendimiento por área
+                    </h2>
+
+                </div>
+
+                <p>
+                    Identifica en qué contenidos obtuviste
+                    mejores resultados y cuáles conviene reforzar.
+                </p>
+
+            </div>
+
+
+            <div
+                id="simulationAreaResults"
+                class="simulation-area-results"
+            >
+            </div>
+
+        </section>
+
+
+        <!-- MENSAJE -->
+
+        <section class="simulation-result-message">
+
+            <div class="simulation-result-message-icon">
+                💜
+            </div>
+
+            <div>
+
+                <span>
+                    SIGUE AVANZANDO
+                </span>
+
+                <h2 id="simulationMotivationTitle">
+                    Este resultado es parte del proceso
+                </h2>
+
+                <p id="simulationMotivationText">
+                    Cada pregunta te ayuda a detectar qué
+                    necesitas dominar mejor para el siguiente intento.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACCIONES -->
+
+        <section class="simulation-result-actions">
+
+            <button
+                id="reviewSimulationButton"
+                class="simulation-result-action review"
+                type="button"
+            >
+                <span class="simulation-result-action-icon">
+                    🔎
+                </span>
+
+                <div>
+                    <strong>
+                        Revisar respuestas
+                    </strong>
+
+                    <span>
+                        Analiza aciertos y errores
+                    </span>
+                </div>
+
+                <b>→</b>
+            </button>
+
+
+            <button
+                id="repeatSimulationButton"
+                class="simulation-result-action repeat"
+                type="button"
+            >
+                <span class="simulation-result-action-icon">
+                    ↻
+                </span>
+
+                <div>
+                    <strong>
+                        Nuevo simulacro
+                    </strong>
+
+                    <span>
+                        Genera un intento diferente
+                    </span>
+                </div>
+
+                <b>→</b>
+            </button>
+
+
+            <button
+                id="simulationResultsHomeButton"
+                class="simulation-result-action home"
+                type="button"
+            >
+                <span class="simulation-result-action-icon">
+                   ⌂
+                </span>
+
+                <div>
+                    <strong>
+                        Volver al inicio
+                    </strong>
+
+                    <span>
+                        Regresa al menú principal
+                    </span>
+                </div>
+
+                <b>→</b>
+            </button>
+
+        </section>
+
+    </section>
+
+ </main>
+
+ <!-- =========================================
+     REVISIÓN DEL SIMULACRO
+========================================== -->
+
+<main
+    id="simulationReviewScreen"
+    class="screen simulation-review-screen hidden"
+>
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🔎
+            </div>
+
+            <div>
+                <span class="brand-small">
+                    SIMULACRO DE ADMISIÓN
+                </span>
+
+                <strong>
+                    Revisión de respuestas
+                </strong>
+            </div>
+
+        </div>
+
+
+        <button
+            id="backToSimulationResultsButton"
+            class="simulation-review-back"
+            type="button"
+        >
+            ← Volver a resultados
+        </button>
+
+    </header>
+
+
+    <section class="simulation-review-container">
+
+        <div class="simulation-review-heading">
+
+            <span class="eyebrow">
+                ANÁLISIS DEL INTENTO
+            </span>
+
+            <h1>
+                Revisa cada respuesta
+            </h1>
+
+            <p>
+                Analiza qué respondiste, identifica la respuesta
+                correcta y utiliza la explicación para reforzar
+                cada concepto.
+            </p>
+
+        </div>
+
+
+        <!-- RESUMEN -->
+
+        <div class="simulation-review-summary">
+
+            <div class="review-summary-item correct">
+
+                <span>✓</span>
+
+                <div>
+                    <strong id="reviewCorrectCount">
+                        0
+                    </strong>
+
+                    <small>
+                        Aciertos
+                    </small>
+                </div>
+
+            </div>
+
+
+            <div class="review-summary-item incorrect">
+
+                <span>×</span>
+
+                <div>
+                    <strong id="reviewIncorrectCount">
+                        0
+                    </strong>
+
+                    <small>
+                        Errores
+                    </small>
+                </div>
+
+            </div>
+
+
+            <div class="review-summary-item omitted">
+
+                <span>—</span>
+
+                <div>
+                    <strong id="reviewOmittedCount">
+                        0
+                    </strong>
+
+                    <small>
+                        Sin responder
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FILTROS -->
+
+        <div class="simulation-review-toolbar">
+
+            <div class="simulation-review-filters">
+
+                <button
+                    class="simulation-review-filter active"
+                    data-filter="all"
+                    type="button"
+                >
+                    Todas
+                </button>
+
+                <button
+                    class="simulation-review-filter"
+                    data-filter="correct"
+                    type="button"
+                >
+                    ✓ Aciertos
+                </button>
+
+                <button
+                    class="simulation-review-filter"
+                    data-filter="incorrect"
+                    type="button"
+                >
+                    × Errores
+                </button>
+
+                <button
+                    class="simulation-review-filter"
+                    data-filter="omitted"
+                    type="button"
+                >
+                    — Sin responder
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREGUNTAS -->
+
+        <div
+            id="simulationReviewList"
+            class="simulation-review-list"
+        >
+        </div>
+
+
+        <!-- SIN RESULTADOS DEL FILTRO -->
+
+        <div
+            id="simulationReviewEmpty"
+            class="simulation-review-empty hidden"
+        >
+            No hay preguntas dentro de esta categoría.
+        </div>
+
+
+        <!-- ACCIONES INFERIORES -->
+
+        <div class="simulation-review-bottom-actions">
+
+            <button
+                id="reviewBackResultsButton"
+                type="button"
+            >
+                ← Volver a resultados
+            </button>
+
+        </div>
+
+    </section>
+
+ </main>
+
+    <!-- JavaScript -->
+    <script src="data/questions.js"></script>
+    <script src="js/messages.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/exam.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/simulation.js"></script>
+    <script src="js/app.js"></script>
+
+
+</body>
+</html>
